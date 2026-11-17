@@ -1,0 +1,137 @@
+/* Base oscura tipo Raycast + estructura brutalista: tipografía enorme, rejillas visibles y un solo acento */
+:root{
+  --void:#040506; --card:#07080a; --well:#111214; --badge:#1b1c1e; --line:#363739;
+  --smoke:#6a6b6c; --ash:#9c9c9d; --iron:#454647; --white:#f4ead5; --green:#005a38;
+  --accent:#ff5208; --accent-tint:#2b130b;
+  --ui:"Inter",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono","JetBrains Mono",Menlo,Monaco,Courier,monospace;
+  --key:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.2);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--white);font:400 1rem/1.5 var(--ui)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:var(--mist);color:var(--iron);padding:8px;z-index:30}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font:400 .75rem/1.4 var(--mono);letter-spacing:.017em;color:var(--ash)}
+.mono i,.foot i{font-style:normal;color:var(--smoke);margin:0 6px}
+
+/* Navegación de vidrio */
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1200px,calc(100% - 24px));z-index:20;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:8px;background:rgba(4,5,6,.7);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.brand{display:flex;align-items:center;gap:8px;font:500 .8125rem var(--ui);text-decoration:none;margin-right:auto}
+.diamond{width:12px;height:12px;background:var(--accent);transform:rotate(45deg)}
+.nav nav{display:flex;gap:24px}
+.nav nav a{font:500 .8125rem var(--ui);color:var(--ash);text-decoration:none}
+.nav nav a:hover{color:var(--green)}
+
+/* Botones neutros */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;padding:5px 15px;font:600 1.0625rem var(--ui);text-decoration:none;text-align:center;cursor:pointer;color:var(--white);background:transparent;border:1px solid var(--accent);border-radius:25px;transition:color .3s .1s ease-out}
+.btn span{margin:10px}
+.btn::before{content:'';position:absolute;top:0;bottom:0;right:0;left:-5em;margin:auto;display:block;width:20em;height:20em;border-radius:50%;z-index:-1;transition:box-shadow .5s ease-out}
+.btn:hover,.btn:focus-visible{color:var(--white)}
+.btn:hover::before,.btn:focus-visible::before{box-shadow:inset 0 0 0 10em var(--accent)}
+/* Botón de Instagram inicio*/
+.btn-ig{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;padding:5px 15px;font:600 1.0625rem var(--ui);text-decoration:none;text-align:center;cursor:pointer;color:var(--white);background:transparent;border:1px solid var(--accent);border-radius:25px;transition:color .3s .1s ease-out}
+.btn-ig span{margin:10px}
+.btn-ig::before{content:'';position:absolute;top:0;bottom:0;right:0;left:-5em;margin:auto;display:block;width:20em;height:20em;border-radius:50%;z-index:-1;transition:box-shadow .5s ease-out}
+.btn-ig:hover,.btn-ig:focus-visible{color:var(--white)}
+.btn-ig:hover::before,.btn-ig:focus-visible::before{box-shadow:inset 0 0 0 10em var(--accent)}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:grid;align-items:end;padding:120px 0 56px;overflow:hidden;border-bottom:1px solid var(--line)}
+/* Barras de vidrio: translúcidas con desenfoque; las esferas naranjas de detrás hacen visible el efecto */
+.orb{position:absolute;border-radius:50%;background:var(--green)}
+.o1{width:20vw;height:20vw;right:10%;top:42%}
+.bar{position:absolute;transform:skewY(-14deg);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.25);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.b1{background:var(--green);width:62%;height:16vw;right:-8%;top:18%}
+.b2{background:rgba(255,255,255,.06);width:80%;height:9vw;right:-14%;top:calc(18% + 17vw)}
+.hero-in{position:relative;z-index:1;width:100%}
+.hero h1{font:600 clamp(6rem,26vw,22rem)/.85 var(--ui);letter-spacing:.004em;margin:16px 0 24px -.04em;mix-blend-mode:normal}
+.lead{font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.2;max-width:28ch;color:var(--mist)}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:32px 0}
+.meta{color:var(--ash)}
+
+/* Cinta */
+.marquee{border-bottom:1px solid var(--line);background:var(--void);overflow:hidden;white-space:nowrap}
+.track{display:inline-flex;animation:run 30s linear infinite}
+.track span{font:400 clamp(1.25rem,3vw,2rem) var(--ui);color:var(--ash);padding:14px 0}
+.track b{color:var(--green);font-weight:400}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* Secciones */
+.section{padding:clamp(80px,10vw,120px) 0;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(3rem,10vw,8rem)/.9 var(--ui);letter-spacing:.004em;margin-bottom:clamp(32px,5vw,64px)}
+h3{font:500 1.5rem/1.15 var(--ui)}
+
+/* Barras de las secciones Proceso y Hablemos */
+.has-bar{position:relative;overflow:hidden}
+.has-bar .wrap{position:relative;z-index:1}
+.o2{width:11vw;height:11vw;right:10%;top:158px}
+.b3{background:var(--green)
+;width:42%;height:8vw;left:-6%;top:56px}
+.b4{background:rgba(255,255,255,.06);width:42%;height:4.5vw;left:-10%;top:calc(56px + 8.8vw)}
+
+/* Hablemos: esfera + barra de vidrio y una rejilla tenue de fondo */
+#contacto{background-image:linear-gradient(rgba(244,234,213,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(244,234,213,.05) 1px,transparent 1px);background-size:64px 64px}
+.o3{width:16vw;height:16vw;right:8%;top:24px}
+.b5{background:rgba(255,255,255,.06);width:48%;height:7vw;right:-8%;top:70px}
+
+/* Servicios: tarjetas más anchas (menos espacio entre ellas y contenedor más ancho) */
+#servicios .wrap{max-width:1360px}
+
+/* Tarjetas: rejilla con bordes visibles */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem}
+.card{background:var(--card);border-radius:16px;padding:50px;box-shadow:var(--key);display:flex;flex-direction:column;gap:40px}
+.card p{color:var(--ash)}
+.icon{width:56px;height:56px;border-radius:50%;background:var(--badge);display:grid;place-items:center}
+.icon svg{width:26px;fill:none;stroke:var(--mist);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.card ul{margin-top:auto;list-style:none;padding:10px;display:flex;flex-wrap:wrap;gap:8px}
+.card li{background:var(--badge);border-radius:6px;padding:1px 1px;font:400 .75rem var(--mono);color:var(--mist)}
+
+/* Proceso: filas separadas por líneas */
+.steps{list-style:none;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:140px 1fr 1.2fr;gap:24px;align-items:baseline;padding:32px 0;border-bottom:1px solid var(--line)}
+.steps h3{font-size:clamp(1.5rem,3vw,2rem)}
+.steps p{color:var(--ash)}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+label{display:grid;gap:8px;font:500 .875rem var(--ui);color:var(--mist)}
+input,select,textarea{font:400 1rem var(--ui);color:var(--white);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:100%}
+select option{background:var(--well)}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--white)}
+.invalid{border-color:var(--accent)}
+.status{font:400 .8125rem var(--mono);color:var(--ash);min-height:1.4em}
+.accent{background:var(--accent-tint);padding:32px}
+.accent h3{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.accent .btn{align-self:flex-start}
+.card {
+ background: #212121;
+ box-shadow: 5px 5px 10px rgb(25, 25, 25),
+-5px -5px 10px rgb(60, 60, 60);
+}
+
+.foot{padding:24px;text-align:center;color:var(--ash)}
+
+@media (max-width:760px){
+  .nav nav{display:none}
+  .o1{width:34vw;height:34vw;right:20%}
+  .o2{width:20vw;height:20vw}
+  .o3{width:30vw;height:30vw}
+  .b1{width:90%;height:26vw}
+  .b2{height:14vw;top:calc(18% + 27vw)}
+  .b3{width:70%;height:14vw;top:40px}
+  .b4{height:8vw;top:calc(40px + 15vw)}
+  .b5{width:80%;height:12vw}
+  .card{padding:28px;gap:24px}
+  .steps li{grid-template-columns:1fr;gap:8px}
+  .contact{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .track{animation:none}
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
