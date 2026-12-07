@@ -17,7 +17,7 @@
     });
     const firstBad = form.querySelector('.invalid');
     if (firstBad) {
-      status.textContent = 'Revisa los campos marcados en naranja.';
+      status.textContent = 'Revisá los campos marcados en naranja.';
       firstBad.focus();
       return;
     }
@@ -36,7 +36,7 @@
     const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
 
     // Sin la opción "noopener": con ella window.open siempre devuelve null y
-    // el código creía que el navegador bloqueó la ventana (redirigía siempre).
+    // el código creería que el navegador bloqueó la ventana.
     const win = window.open(url, '_blank');
     if (!win) {
       // Ventana emergente bloqueada: se abre en la misma pestaña.
@@ -44,7 +44,7 @@
       return;
     }
     try { win.opener = null; } catch {}
-    status.textContent = 'Abriendo WhatsApp. Pulsa "Enviar" allí para completar el mensaje.';
+    status.textContent = 'Abriendo WhatsApp. Tocá "Enviar" allí para completar el mensaje.';
     form.reset();
   });
 })();
